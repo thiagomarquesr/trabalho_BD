@@ -130,14 +130,15 @@ SELECT
     COALESCE(SUM(EXTRACT(EPOCH FROM
         LEAST(upper(r.periodo), o.fim_mes)
         - GREATEST(lower(r.periodo), o.inicio_mes)
-    )), 0)::NUMERIC AS segundos_ocupados,
+    )) FILTER (WHERE r.id_reserva IS NOT NULL), 0)::NUMERIC
+        AS segundos_ocupados,
     EXTRACT(EPOCH FROM o.fim_mes - o.inicio_mes)::NUMERIC
         AS segundos_disponiveis,
     ROUND(
         100 * COALESCE(SUM(EXTRACT(EPOCH FROM
             LEAST(upper(r.periodo), o.fim_mes)
             - GREATEST(lower(r.periodo), o.inicio_mes)
-        )), 0)
+        )) FILTER (WHERE r.id_reserva IS NOT NULL), 0)
         / EXTRACT(EPOCH FROM o.fim_mes - o.inicio_mes),
         2
     )::NUMERIC(5, 2) AS taxa_percentual
