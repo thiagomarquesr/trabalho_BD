@@ -12,7 +12,14 @@ BEGIN
 END
 $$;
 
-GRANT CONNECT ON DATABASE sistema_reservas TO app_reservas;
+DO $$
+BEGIN
+    EXECUTE format(
+        'GRANT CONNECT ON DATABASE %I TO app_reservas',
+        current_database()
+    );
+END
+$$;
 GRANT USAGE ON SCHEMA public TO app_reservas;
 
 REVOKE CREATE ON SCHEMA public FROM app_reservas;

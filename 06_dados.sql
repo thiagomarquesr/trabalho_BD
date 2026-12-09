@@ -10,10 +10,10 @@ ON CONFLICT (matricula) DO NOTHING;
 
 INSERT INTO sala (nome, tipo, capacidade)
 SELECT
-    'Laboratorio demonstracao ' || lpad(numero::TEXT, 2, '0'),
+    'Sala demonstracao ' || lpad(numero::TEXT, 2, '0'),
     CASE WHEN numero % 2 = 0 THEN 'LABORATORIO' ELSE 'SALA' END,
     CASE WHEN numero % 2 = 0 THEN 30 ELSE 40 END
-FROM generate_series(2, 10) AS numeros(numero)
+FROM generate_series(1, 10) AS numeros(numero)
 ON CONFLICT (nome) DO NOTHING;
 
 INSERT INTO recurso (nome)
@@ -78,5 +78,7 @@ SELECT
 FROM salas
 CROSS JOIN generate_series(1, 1000) AS horarios(numero)
 CROSS JOIN usuarios;
+
+REFRESH MATERIALIZED VIEW mv_ocupacao_mensal;
 
 COMMIT;
